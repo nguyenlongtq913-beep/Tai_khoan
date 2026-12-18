@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tài khoản">
+<title>Quản lý tài khoản</title>
+<meta name="description" content="Bảng quản lý tài khoản đăng nhập kiểu Excel với các cột STT, Tài khoản, Nội dung công việc, nút Đăng nhập và Phiên làm việc tiếp theo. Ấn nút là cột phiên kế tiếp tự lấy giờ hiện tại cộng thêm 5 giờ. Đầu trang xanh lam, bảng trắng bo góc, nút tích xanh và dấu X đỏ, có cài đặt thông báo.">
+<meta name="theme-color" content="#1e6ff2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="top"><h1>Quản lý tài khoản</h1><span class="sp"><span id="armtip"></span></span><div class="pm"><button id="plus" class="ib" aria-label="Thêm dòng" title="Thêm dòng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="minus" class="ib" aria-label="Bớt dòng cuối" title="Bớt dòng cuối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button></div><button id="gear" class="gear ib" aria-label="Cài đặt thông báo" title="Cài đặt thông báo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></div></div></header>
+<main><div class="wrap">
+<dialog id="deldlg"><div class="dd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></div><p>Bạn có đồng ý xoá tài khoản<br><b id="d_name"></b>?</p><div class="db"><button type="button" id="d_no" class="sec2">Không</button><button type="button" id="d_yes" class="yes">Đồng ý</button></div></div></dialog>
+<dialog id="tdlg"><div class="tp">
+<div class="hd"><h2>🕒 Phiên làm việc tiếp theo</h2><button type="button" class="x" id="t_x" aria-label="Đóng">✕</button></div>
+<p class="who" id="t_who"></p>
+<div class="st"><button type="button" data-s="d-">‹</button><output id="t_d"></output><button type="button" data-s="d+">›</button></div>
+<div class="st"><button type="button" data-s="h-">‹</button><output id="t_h"></output><button type="button" data-s="h+">›</button></div>
+<div class="st"><button type="button" data-s="m-">‹</button><output id="t_m"></output><button type="button" data-s="m+">›</button></div>
+<div class="tpb"><button type="button" class="sec2" id="t_no">Huỷ</button><button type="button" class="yes" id="t_ok" style="background:var(--blue)">Lưu</button></div>
+</div></dialog>
+<dialog id="cfgdlg"><form id="cfg" class="cfg" onsubmit="return false">
+<div class="hd"><h2>🔔 Cài đặt thông báo</h2><button type="button" id="c_close" class="x" aria-label="Đóng">✕</button></div>
+<label class="sw"><input type="checkbox" id="c_on"><span>Bật thông báo</span></label>
+<div id="cfgbody">
+<label class="sw"><input type="checkbox" id="c_sound"><span>Âm thanh</span></label>
+<label class="sw"><input type="checkbox" id="c_vib"><span>Rung</span></label>
+<label class="row">Âm báo<select id="c_tone"><option value="bip">Bíp 3 tiếng</option><option value="chuong">Chuông</option><option value="nhe">Nhẹ 1 tiếng</option></select></label>
+<label class="row">Mỗi phiên (giờ)<input type="number" id="c_gio" min="0.5" step="0.5" inputmode="decimal"></label>
+<label class="row">Nhắc trước<select id="c_pre"><option value="0">Không nhắc</option><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="30">30 phút</option></select></label>
+<label class="row">Lặp lại âm báo<select id="c_rep"><option value="0">Không lặp</option><option value="1">Mỗi 1 phút</option><option value="5">Mỗi 5 phút</option><option value="10">Mỗi 10 phút</option></select></label>
+<button type="button" id="c_test" class="test">▶ Thử</button>
+</div>
+<button type="button" id="c_done" class="done" hidden></button>
+</form></dialog>
+
+<div id="alerts" role="alert"></div>
+<div class="card">
+<table>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c6"></colgroup>
+<thead><tr><th>STT</th><th>Tài khoản</th><th>Nội dung công việc</th><th>Đăng nhập</th><th>Phiên làm việc tiếp theo</th></tr></thead>
+<tbody id="rows"><tr><td colspan="5">Đang tải dữ liệu…</td></tr></tbody>
+</table>
+</div>
+<div id="msg"></div>
+</div></main>
+
+<script src="app.js"></script>
+</body>
+</html>

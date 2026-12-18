@@ -1,0 +1,53 @@
+QUẢN LÝ TÀI KHOẢN - BẢN WEB ĐỘC LẬP (CHẠY OFFLINE)
+=================================================
+
+Gói này gồm:
+  index.html            Khung trang
+  app.js                Mã xử lý (Đăng nhập ✔/✕, cộng giờ, thông báo, cài đặt)
+  style.css             Giao diện
+  sw.js                 Lưu app vào máy để mở được khi mất mạng
+  manifest.webmanifest  Tên và biểu tượng khi cài ra màn hình chính
+  icon-180.png, icon-192.png, icon-512.png   Biểu tượng app
+  fonts/                Phông chữ Be Vietnam Pro (dùng được khi offline)
+
+Giữ nguyên cấu trúc này: tất cả file và thư mục fonts nằm cùng một chỗ.
+
+
+1. ĐƯA LÊN GITHUB PAGES (làm 1 lần)
+-----------------------------------
+  - Vào github.com, tạo repository mới (ví dụ: quan-ly-tai-khoan), để Public.
+  - Bấm "Add file" > "Upload files", kéo TẤT CẢ file và thư mục fonts vào,
+    bấm "Commit changes".
+  - Vào Settings > Pages, mục Branch chọn "main", thư mục "/ (root)", bấm Save.
+  - Sau 1-2 phút có địa chỉ dạng:
+      https://<tên-tài-khoản>.github.io/quan-ly-tai-khoan/
+
+
+2. CÀI LÊN ĐIỆN THOẠI
+---------------------
+  - Android: mở địa chỉ bằng Chrome > menu ⋮ > "Cài đặt ứng dụng"
+    (hoặc "Thêm vào màn hình chính").
+  - iPhone: mở bằng Safari > nút Chia sẻ > "Thêm vào MH chính".
+  - Mở app 1 lần khi có mạng. Sau đó tắt mạng vẫn mở và dùng đầy đủ.
+
+
+3. KIỂM TRA CHẠY OFFLINE
+------------------------
+  - Mở app khi có mạng, đợi trang hiện đủ (khoảng 2-3 giây).
+  - Bật Chế độ máy bay, đóng hẳn app rồi mở lại từ biểu tượng.
+  - App vẫn mở, bảng tài khoản và giờ phiên tiếp theo vẫn còn, bấm ✔ vẫn ghi giờ.
+
+
+4. DỮ LIỆU LƯU Ở ĐÂU
+--------------------
+  - Lưu ngay trên điện thoại đang dùng (bộ nhớ trình duyệt), không gửi lên đâu.
+  - Mỗi máy có danh sách riêng, không tự đồng bộ giữa các máy.
+  - Xoá dữ liệu trình duyệt hoặc gỡ app sẽ mất danh sách tài khoản.
+  - Thông báo (âm báo, rung) chỉ kêu khi app đang mở.
+
+
+5. CẬP NHẬT PHIÊN BẢN MỚI
+-------------------------
+  - Chép đè file mới lên GitHub. Trong sw.js tăng số phiên bản
+    (quan-ly-tai-khoan-v1 -> v2) để điện thoại tải bản mới.
+  - Mở app khi có mạng là tự cập nhật, dữ liệu đã nhập vẫn giữ nguyên.
